@@ -1,0 +1,3 @@
+ed93603dfdf2f19245f2df4cfed012c3221d621bcab3271c04551ed0fab81605  almanac-0.1.4-linux-arm64.tar.gz
+e95e73428e47fb7afeb048222a196a2e188966fed514fe2e56186a6777da02e9  almanac-0.1.4-linux-x86_64.tar.gz
+e28ee8be567e59709e8b383bd9f5e90c1074091087ba920fbd5abd6a73299a15  almanac-0.1.4-macos-universal.zip
