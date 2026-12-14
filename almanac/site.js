@@ -115,3 +115,15 @@ sound.addEventListener("click", () => {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) stopMusic();
 });
+
+// Keep the first-launch instructions shareable even when the disclosure is closed.
+function showMacHelp() {
+  if (location.hash === "#mac-help") {
+    const help = document.querySelector("#mac-help");
+    help.open = true;
+    help.scrollIntoView();
+  }
+}
+showMacHelp();
+window.addEventListener("hashchange", showMacHelp);
+document.querySelector('a[href="#mac-help"]').addEventListener("click", showMacHelp);

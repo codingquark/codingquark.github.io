@@ -8,8 +8,8 @@
   <title>Almanac — The Sun and Moon on your desktop</title>
   <link rel="icon" href="assets/icon.png">
   <link rel="preload" href="assets/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?night">
-  <script src="site.js?night" defer></script>
+  <link rel="stylesheet" href="site.css?mac-help">
+  <script src="site.js?mac-help" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -131,9 +131,21 @@
           <strong>Linux</strong><span>ARM64</span><small>TAR.GZ · 11.4 MiB</small><svg aria-hidden="true"><use href="#down"/></svg>
         </a>
       </div>
+      <details id="mac-help">
+        <summary>macOS help · “Almanac” Not Opened</summary>
+        <p><strong>Looking for the desktop app?</strong> Open <strong>Almanac</strong> with the Moon icon in the unzipped folder. The black <code>exec</code> icon named <code>almanac</code> is the command-line tool. If you opened it by mistake, click <strong>Done</strong> and try the Moon icon instead.</p>
+        <p>Apple hasn’t notarized this build. If your Mac says it can’t verify that Almanac is free of malware, continue only if you trust the download and are sure it hasn’t been altered.</p>
+        <ol>
+          <li>Open the Moon icon, or run <code>./almanac</code> in Terminal from the unzipped folder for the CLI. If the warning appears, click <strong>Done</strong>.</li>
+          <li>Go to <strong>Apple menu → System Settings → Privacy &amp; Security</strong>. Scroll down to <strong>Security</strong>. On macOS 12, use <strong>System Preferences → Security &amp; Privacy → General</strong>.</li>
+          <li>Find the message for the file you just tried to open. Click <strong>Open Anyway</strong>, authenticate if asked, then confirm when prompted.</li>
+        </ol>
+        <p>If the button is missing, try opening the file again and return to Settings. A managed Mac may require help from your administrator.</p>
+        <p><strong>Stop if macOS says the file is damaged or will harm your Mac.</strong> <a href="https://support.apple.com/en-us/102445">Read Apple’s guide to these alerts ↗</a></p>
+      </details>
       <details>
         <summary>Requirements and first launch</summary>
-        <p><strong>macOS 12 or later</strong> · Unzip the folder and open Almanac.app. This build is ad hoc signed and hasn’t been notarized by Apple, so macOS may block it on first launch.</p>
+        <p><strong>macOS 12 or later</strong> · Unzip the download and open <strong>Almanac.app</strong> with the Moon icon. If your Mac can’t verify it, see <a href="#mac-help">macOS help</a>.</p>
         <p><strong>Linux with glibc 2.35 or later</strong> · The desktop app uses X11 or Wayland. Extract the archive and run <code>./almanac-desktop</code> inside the folder.</p>
         <p><strong>Terminal</strong> · Run <code>./almanac</code> from the extracted folder on either platform. See CLI.txt for more examples. Times are in UTC.</p>
       </details>

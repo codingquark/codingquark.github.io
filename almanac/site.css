@@ -114,6 +114,14 @@ pre span{color:var(--yellow);line-height:1.13;display:block;margin-top:.8em}
 details{font-size:16px;text-align:left}
 summary{cursor:pointer;text-align:center;color:var(--cream);font-weight:600}
 details p{margin-top:16px}
+details+details{margin-top:16px}
+details a{color:var(--yellow);text-decoration:underline;text-underline-offset:3px}
+#mac-help{scroll-margin-top:24px}
+#mac-help[open]{max-width:68ch;margin-inline:auto;padding-bottom:12px}
+#mac-help strong{color:var(--cream)}
+#mac-help ol{padding-left:1.6em}
+#mac-help li+li{margin-top:10px}
+#mac-help li::marker{color:var(--yellow);font-family:var(--mono)}
 .checksums{display:inline-block;color:var(--yellow);text-decoration:underline;text-underline-offset:4px;margin-top:18px}
 footer{padding:35px 0 50px;border-top:1px solid var(--rule);color:var(--text)}
 footer .brand{font-size:28px}
