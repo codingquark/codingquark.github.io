@@ -13,6 +13,21 @@ switchButtons(".views button", button => {
   });
 });
 
+// The tour uses matching desktop captures, including the app’s real red palette.
+const night = document.querySelector("#night");
+const views = Array.from(document.querySelectorAll(".screen img"), image => ({
+  image, standard: image.src, description: image.alt
+}));
+night.hidden = false;
+night.addEventListener("click", () => {
+  const enabled = night.getAttribute("aria-checked") !== "true";
+  night.setAttribute("aria-checked", String(enabled));
+  for (const { image, standard, description } of views) {
+    image.src = enabled ? image.dataset.night : standard;
+    image.alt = enabled ? description + " in red night mode" : description;
+  }
+});
+
 // Fixed examples from the packaged CLI. No shell or remote calls.
 const command = document.querySelector(".output code");
 const result = document.querySelector(".output pre");

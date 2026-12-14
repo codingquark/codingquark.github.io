@@ -8,8 +8,8 @@
   <title>Almanac — The Sun and Moon on your desktop</title>
   <link rel="icon" href="assets/icon.png">
   <link rel="preload" href="assets/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="site.css?night">
+  <script src="site.js?night" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -75,12 +75,20 @@
             <span class="description">Follow the seasons and see how the days grow longer or shorter over a year.</span></button>
         </div>
       </div>
-      <div class="screen">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img id="today" src="assets/today.png" alt="Almanac showing a waxing gibbous Moon over Kolkata on December 21, 2026" width="2200" height="1480">
-        <img hidden id="calendar" src="assets/calendar.png" loading="lazy" alt="December 2026 calendar with a Moon for each day" width="2200" height="1480">
-        <img hidden id="daylight" src="assets/daylight.png" loading="lazy" alt="Daylight by date in Kolkata throughout 2026" width="2200" height="1480">
-      </div>
+      <figure class="tour">
+        <div class="screen">
+          <div class="bar">
+            <i></i><i></i><i></i>
+            <button type="button" id="night" role="switch" aria-checked="false" aria-describedby="night-note" hidden>
+              Night mode <span aria-hidden="true"></span>
+            </button>
+          </div>
+          <img id="today" src="assets/today.png?night" data-night="assets/today-night.png" alt="Almanac showing a waxing gibbous Moon over Kolkata on December 21, 2026" width="2200" height="1480">
+          <img hidden id="calendar" src="assets/calendar.png?night" data-night="assets/calendar-night.png" loading="lazy" alt="December 2026 calendar with a Moon for each day" width="2200" height="1480">
+          <img hidden id="daylight" src="assets/daylight.png?night" data-night="assets/daylight-night.png" loading="lazy" alt="Daylight by date in Kolkata throughout 2026" width="2200" height="1480">
+        </div>
+        <figcaption id="night-note">Heading outside? Switch to dim red light for stargazing. The app remembers your brightness setting.</figcaption>
+      </figure>
     </section>
     <section id="terminal">
       <div class="details">

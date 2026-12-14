@@ -71,6 +71,16 @@ h2{color:var(--cream);font-size:clamp(62px,5.6vw,88px);margin:16px 0 30px}
 .views button[aria-pressed=true],.views button:hover{border-color:var(--yellow);color:#e1def1}
 .views button[aria-pressed=true] span:first-child,.views button:hover span:first-child{color:var(--yellow)}
 .screen,.console{overflow:hidden;border-radius:13px;box-shadow:0 16px 44px #0004;border:1px solid #4b4467;background:#0d1121}
+.tour{margin:0;min-width:0}
+.tour .bar{height:46px}
+#night{display:flex;align-items:center;gap:10px;min-height:44px;font:600 15px Space,sans-serif;color:var(--cream)}
+#night:focus-visible{outline-offset:-2px}
+#night span{display:flex;align-items:center;width:36px;height:20px;padding:3px;border-radius:12px;background:#625a82}
+#night span:before{content:"";width:14px;height:14px;background:var(--cream);border-radius:50%}
+#night:hover,#night[aria-checked=true]{color:#ff9388}
+#night[aria-checked=true] span{background:#ff766b;justify-content:end}
+#night[aria-checked=true] span:before{background:#3b1120}
+.tour figcaption{font-size:15px;line-height:1.5;margin-top:16px;color:var(--text);text-wrap:pretty}
 .screen img{display:block;width:100%;height:auto}
 .bar{background:#23213f;padding:0 16px;height:37px;gap:7px;font:13px var(--mono)}
 .bar i{width:10px;height:10px;border-radius:50%;background:#fa9687}
