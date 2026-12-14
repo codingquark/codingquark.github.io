@@ -27,7 +27,7 @@ git status --short
 
 The staging command reads one checksum manifest and three archives. It checks the hashes, filenames, Mac version and basic package contents, updates both version labels, the links and sizes, then replaces the previous download set. Existing release filenames cannot be reused for changed binaries. Only the current version is linked and retained in the published tree. The previous commit preserves the prior set.
 
-Preview with `python3 -m http.server 4317 --bind 127.0.0.1 --directory almanac` at <http://127.0.0.1:4317/>. Check the install requirements, screenshots and sample CLI output against the new release, especially after platform or feature changes. Stop the preview with Ctrl-C. Run `python3 -B almanac/_release/test_release.py` to exercise staging and rollback in temporary directories.
+Preview with `python3 almanac/_release/release.py preview` at <http://127.0.0.1:4318/almanac/>. Check the install requirements, screenshots and sample CLI output against the new release, especially after platform or feature changes. Stop the preview with Ctrl-C. Run `python3 -B almanac/_release/test_release.py` to exercise staging and rollback in temporary directories.
 
 ## Publish after approval
 

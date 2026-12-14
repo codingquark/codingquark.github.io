@@ -1,6 +1,8 @@
 """Prepare and check an Almanac download page. Never commit or publish."""
 import argparse
+from functools import partial
 import hashlib
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
 from pathlib import Path
 import plistlib
@@ -138,6 +140,25 @@ def stage(site, source):
     return new
 
 
+def preview(site):
+    """Serve a checked local snapshot without exposing the repository."""
+    version = check(site)
+    with tempfile.TemporaryDirectory() as root:
+        snapshot = Path(root) / "almanac"
+        (snapshot / "downloads").mkdir(parents=True)
+        shutil.copytree(site / "assets", snapshot / "assets")
+        for name in ("index.html", "site.css", "site.js", *("downloads/" + n for n in filenames(version))):
+            shutil.copyfile(site / name, snapshot / name)
+        check(snapshot)
+        handler = partial(SimpleHTTPRequestHandler, directory=root)
+        with ThreadingHTTPServer(("127.0.0.1", 4318), handler) as server:
+            print(f"Almanac {version} at http://127.0.0.1:4318/almanac/ — Ctrl-C to stop", flush=True)
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                return version
+
+
 def verify_live(site):
     version = check(site)
     with tempfile.TemporaryDirectory() as temp:
@@ -158,11 +179,14 @@ if __name__ == "__main__":
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("stage", help="Update the local site only").add_argument("folder", type=Path)
     commands.add_parser("check", help="Check the local page, packages and hashes")
+    commands.add_parser("preview", help="Serve a checked snapshot on localhost")
     commands.add_parser("verify", help="Fetch and check the public release")
     args = parser.parse_args()
     try:
         if args.action == "stage":
             release = stage(SITE, args.folder)
+        elif args.action == "preview":
+            release = preview(SITE)
         elif args.action == "verify":
             release = verify_live(SITE)
         else:
