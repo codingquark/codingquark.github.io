@@ -11,7 +11,7 @@ There is no easy way to know if the overhead tank is *about* to be empty. I need
 
 Solution to all issues: automation.
 
-<img src="/images/overhead-tank-1.jpg" />
+<img src="/images/overhead-tank-1.jpg" alt="Black rooftop water tank marked 500 LTR with its lid closed" />
 
 ### Parts
 I checked out some [analog solutions](https://www.amazon.in/imagine-technologies-Automatic-Controller-Indicator/dp/B07PMVY3FD/) to automate the system. These products used steel/carbon probes installed at specific heights inside the tanks and operate an MCB switch. I found it too crude for me. There are other ways like a [float switch](https://en.wikipedia.org/wiki/Float_switch), but those too, I think, are not *good enough*.
@@ -24,9 +24,9 @@ I decided to DIY the system. After all, I can write programs, I already have a s
 5. [Plastic junction box](https://www.amazon.in/Waterproof-Electrical-Enclosure-Connector-100x68x50mm/dp/B099DZSTC2) (50mm x 50mm)
 6. Miscellaneous electric supplies (male/female plugs, wires...)
 
-<img src="/images/junction-box.jpg" />
+<img src="/images/junction-box.jpg" alt="White junction box housing the ESP8266 beside the tank lid" />
 
-<img src="/images/hc-sr-04-ultrasonic-1.jpg" />
+<img src="/images/hc-sr-04-ultrasonic-1.jpg" alt="HC-SR04 ultrasonic sensor wired to the junction box and mounted just inside the tank rim" />
 
 ### Controlling Motor
 Instead of installing everything at once, I approached the automation in multiple paced out steps.
@@ -73,15 +73,15 @@ Second, turn the motor off if the water level goes above 80 for more than 1min.
 
 Here is how the dashboard looks:
 
-<img src="/images/home-assistant-dashboard.jpg" />
+<img src="/images/home-assistant-dashboard.jpg" alt="Home Assistant gauge showing 84.77 cm of water with the motor off" />
 
 Automations defined in home-assistant:
 
-<img src="/images/home-assistant-automation-dashboard.jpg" />
+<img src="/images/home-assistant-automation-dashboard.jpg" alt="Home Assistant with both the Turn on Motor and Turn off Motor automations enabled" />
 
 Here is the graph of some historical data on the dashboard:
 
-<img src="/images/home-assistant-water-level-graph.jpg" />
+<img src="/images/home-assistant-water-level-graph.jpg" alt="Tank level falling gradually between sharp rises as the tank refills" />
 
 That’s it! The system has been in operation for a month now. I still keep a keen eye on when the motor starts and stops, I just don’t have to remember anything. I also made sure I used certs on tasmota and ESPHome to communicate over MQTT. I kept home-assistant behind LAN and haven’t exposed it to the Internet - I’m never going to do that.
 

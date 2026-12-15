@@ -15,9 +15,7 @@ run bundle exec jekyll build --strict_front_matter --destination _site
 
 # Internal links, images, scripts and alt text. External links are left out:
 # they make the check slow and flaky.
-# TODO: drop --ignore-missing-alt once older post photos have alt text.
 run bundle exec htmlproofer _site \
   --disable-external \
-  --ignore-missing-alt \
   --no-enforce-https \
   --ignore-urls '/^https?:\/\/codingquark\.com/'
