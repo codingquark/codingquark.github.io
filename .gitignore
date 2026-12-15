@@ -6,3 +6,6 @@ _posts/.dir-locals.el
 .direnv
 .envrc
 .ruby-version
+vendor/
+.bundle/
+.gem/

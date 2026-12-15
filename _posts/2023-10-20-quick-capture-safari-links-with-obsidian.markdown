@@ -5,9 +5,9 @@ date: 2023-10-20 10:00:00 +0530
 ---
 ![header](/assets/images/obsidian_quick_capture_safari/header_2.png)
 
-I’ve built a straightforward capture system in [emacs]((https://github.com/codingquark/emacs.g/blob/790b2a4e11955d0bc7bbc0a8525661dc8feb2773/codingquark.el#L182)) for storing links in a designated file. Lately, however, I’ve ventured into the world of [Obsidian](https://obsidian.md), a note-taking application, to explore its capabilities.
+I’ve built a straightforward capture system in [emacs](https://github.com/codingquark/emacs.g/blob/790b2a4e11955d0bc7bbc0a8525661dc8feb2773/codingquark.el#L182) for storing links in a designated file. Lately, however, I’ve ventured into the world of [Obsidian](https://obsidian.md), a note-taking application, to explore its capabilities.
 
-To make link capturing effortless, I initially experimented with [Instapaper]((https://instapaper.com)). The ease of capturing web content with Instapaper is genuinely remarkable—simply click a button in your browser, and voila, the content is saved for offline reading. It's equally efficient on an iPad; just share a link with Instapaper, and it’s saved. But despite this convenience, I prefer not to rely on third-party apps and sought to create a similar workflow within Obsidian.
+To make link capturing effortless, I initially experimented with [Instapaper](https://instapaper.com). The ease of capturing web content with Instapaper is genuinely remarkable—simply click a button in your browser, and voila, the content is saved for offline reading. It's equally efficient on an iPad; just share a link with Instapaper, and it’s saved. But despite this convenience, I prefer not to rely on third-party apps and sought to create a similar workflow within Obsidian.
 
 # Objective
 Capture web links efficiently and store them in an Obsidian vault. The collected links will be treated as a "reading list" and appended to a specific Obsidian file. Be as distraction-free as possible.

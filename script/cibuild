@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Build the site the way GitHub Pages does, then check the result.
+# Run before every merge: `script/cibuild`. Stead runs it too.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Use the Ruby pinned in mise.toml when mise is available.
+run() { if command -v mise >/dev/null 2>&1; then mise exec -- "$@"; else "$@"; fi; }
+
+run bundle check >/dev/null 2>&1 || run bundle install --quiet
+
+# The github-pages gem pins the same Jekyll and plugins GitHub uses.
+# Strict front matter fails the build on malformed YAML instead of skipping the page.
+run bundle exec jekyll build --strict_front_matter --destination _site
+
+# Internal links, images, scripts and alt text. External links are left out:
+# they make the check slow and flaky.
+# TODO: drop --ignore-missing-alt once older post photos have alt text.
+run bundle exec htmlproofer _site \
+  --disable-external \
+  --ignore-missing-alt \
+  --no-enforce-https \
+  --ignore-urls '/^https?:\/\/codingquark\.com/'

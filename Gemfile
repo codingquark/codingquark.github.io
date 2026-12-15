@@ -4,3 +4,5 @@ gem 'jekyll-feed'
 gem 'minitest'
 
 gem "webrick", "~> 1.8"
+
+gem 'html-proofer', '~> 5.0', group: :test
