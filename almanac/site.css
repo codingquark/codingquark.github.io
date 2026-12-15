@@ -98,6 +98,7 @@ h2{color:var(--cream);font-size:clamp(62px,5.6vw,88px);margin:16px 0 30px}
 code,pre{font-family:var(--mono)}
 code{color:#9fe1c7}
 .output code:before{content:"$ ";color:var(--yellow)}
+.output code span{white-space:nowrap}
 pre{white-space:pre-wrap;margin-top:14px;line-height:1.45}
 pre span{color:var(--yellow);line-height:1.13;display:block;margin-top:.8em}
 #downloads{max-width:860px;margin:auto;text-align:center;border:0}

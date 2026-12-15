@@ -34,16 +34,27 @@ const result = document.querySelector(".output pre");
 const moon = result.cloneNode(true);
 const examples = [
   [command.textContent, moon],
-  [command.textContent + " --lat 22.57 --lon 88.36 --day-length --solar-noon --civil-twilight --compact",
-   "2026-12-21: waxing gibbous, 90.5% illuminated\nsunrise 00:42 UTC, sunset 11:27 UTC\ncivil dawn 00:17 UTC, civil dusk 11:52 UTC\nday length 10h 45m\nsolar noon 06:05 UTC, sun 44.0 degrees above the horizon"],
-  [command.textContent + " --next-moon full",
+  ["./almanac --date 2026-12-21 --lat 22.57 --lon 88.36 --day-length --solar-noon --civil-twilight --compact",
+   "2026-12-21: waxing gibbous, 90.7% illuminated at 12:00 UTC, 42.3° above horizon\nsunrise 00:42 UTC, sunset 11:27 UTC\ncivil dawn 00:17 UTC, civil dusk 11:52 UTC\nday length 10h 45m\nsolar noon 06:05 UTC, sun 44.0 degrees above the horizon"],
+  ["./almanac --date 2026-12-21 --next-moon full",
    "2026-12-24: full moon (daily estimate at noon UTC)"]
 ];
 const copy = document.querySelector("#copy");
+// Keep each option with its value when commands wrap on narrow screens.
+function showCommand(line) {
+  command.replaceChildren();
+  for (const part of line.split(/ (?=--)/)) {
+    if (command.childNodes.length) command.append(" ");
+    const group = document.createElement("span");
+    group.textContent = part;
+    command.append(group);
+  }
+}
+showCommand(command.textContent);
 let notice;
 switchButtons(".examples button", (_, index) => {
   const [line, output] = examples[index];
-  command.textContent = line;
+  showCommand(line);
   if (output === moon) result.replaceChildren(...moon.cloneNode(true).childNodes);
   else result.textContent = output;
   copy.textContent = "Copy command";

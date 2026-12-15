@@ -8,8 +8,8 @@
   <title>Almanac — The Sun and Moon on your desktop</title>
   <link rel="icon" href="assets/icon.png">
   <link rel="preload" href="assets/jersey-10-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?mac-help">
-  <script src="site.js?mac-help" defer></script>
+  <link rel="stylesheet" href="site.css?sky-view">
+  <script src="site.js?sky-view" defer></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -57,7 +57,7 @@
         <a class="button gold" href="#downloads"><svg aria-hidden="true"><use href="#down"/></svg>Download</a>
         <a class="button plain" href="#terminal"><svg aria-hidden="true"><use href="#prompt"/></svg>Try the CLI</a>
       </div>
-      <p class="meta">v0.1.5 <b>·</b> Free for macOS &amp; Linux</p>
+      <p class="meta">v0.1.6 <b>·</b> Free for macOS &amp; Linux</p>
     </div>
   </div>
 
@@ -94,7 +94,7 @@
       <div class="details">
         <div class="kicker"><svg aria-hidden="true"><use href="#star"/></svg>In your terminal</div>
         <h2>Moon in ASCII.</h2>
-        <p>Both apps come in one download. Pick an example to see what the command prints.</p>
+        <p>See the Moon tilt above Kolkata, then try your own coordinates. Leave out the date and time for a view of your sky right now.</p>
         <div class="examples" aria-label="Example commands">
           <button type="button" aria-pressed="true">Moon</button>
           <button type="button" aria-pressed="false">Sun</button>
@@ -104,30 +104,31 @@
       <div class="console">
         <div class="bar"><i></i><i></i><i></i><button type="button" id="copy" aria-live="polite">Copy command</button></div>
         <div class="output" aria-live="polite">
-          <code>./almanac --date 2026-12-21</code>
-          <pre>2026-12-21: waxing gibbous, 90.5% illuminated
-<span>   .@@@@@@@
- .@@@@@@@@@@@
-..@@@@@@@@@@@@
-.@@@@@@@@@@@@@
-..@@@@@@@@@@@@
- .@@@@@@@@@@@
-   .@@@@@@@</span></pre>
+          <code>./almanac --date 2026-12-17 --lat 22.57 --lon 88.36 --time 13:10</code>
+          <pre>2026-12-17: first quarter, 53.0% illuminated at 13:10 UTC, 65.4° above horizon
+<span>   ........
+ ............
+.........@@@@@
+......@@@@@@@@
+...@@@@@@@@@@@
+ @@@@@@@@@@@@
+   @@@@@@@@</span>
+sunrise 00:40 UTC, sunset 11:25 UTC</pre>
         </div>
       </div>
     </section>
     <section id="downloads">
-      <div class="kicker"><svg aria-hidden="true"><use href="#star"/></svg>Version 0.1.5</div>
+      <div class="kicker"><svg aria-hidden="true"><use href="#star"/></svg>Version 0.1.6</div>
       <h2>Get Almanac</h2>
       <p>Free to use. No account or internet connection needed.</p>
       <div class="packages">
-        <a download href="downloads/almanac-0.1.5-macos-universal.zip">
+        <a download href="downloads/almanac-0.1.6-macos-universal.zip">
           <strong>macOS</strong><span>Apple silicon &amp; Intel</span><small>ZIP · 19.7 MiB</small><svg aria-hidden="true"><use href="#down"/></svg>
         </a>
-        <a download href="downloads/almanac-0.1.5-linux-x86_64.tar.gz">
+        <a download href="downloads/almanac-0.1.6-linux-x86_64.tar.gz">
           <strong>Linux</strong><span>x86_64</span><small>TAR.GZ · 12.0 MiB</small><svg aria-hidden="true"><use href="#down"/></svg>
         </a>
-        <a download href="downloads/almanac-0.1.5-linux-arm64.tar.gz">
+        <a download href="downloads/almanac-0.1.6-linux-arm64.tar.gz">
           <strong>Linux</strong><span>ARM64</span><small>TAR.GZ · 11.4 MiB</small><svg aria-hidden="true"><use href="#down"/></svg>
         </a>
       </div>
@@ -147,9 +148,9 @@
         <summary>Requirements and first launch</summary>
         <p><strong>macOS 12 or later</strong> · Unzip the download and open <strong>Almanac.app</strong> with the Moon icon. If your Mac can’t verify it, see <a href="#mac-help">macOS help</a>.</p>
         <p><strong>Linux with glibc 2.35 or later</strong> · The desktop app uses X11 or Wayland. Extract the archive and run <code>./almanac-desktop</code> inside the folder.</p>
-        <p><strong>Terminal</strong> · Run <code>./almanac</code> from the extracted folder on either platform. See CLI.txt for more examples. Times are in UTC.</p>
+        <p><strong>Terminal</strong> · Run <code>./almanac --help</code> from the extracted folder for options and examples. Use <code>--time HH:MM</code> with coordinates to set the observation time in UTC.</p>
       </details>
-      <a class="checksums" download href="downloads/almanac-0.1.5-SHA256SUMS.txt">SHA-256 checksums</a>
+      <a class="checksums" download href="downloads/almanac-0.1.6-SHA256SUMS.txt">SHA-256 checksums</a>
     </section>
   </main>
   <footer class="wrap">
